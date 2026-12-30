@@ -1,7 +1,7 @@
 // The Verdict Room — Reddit content fetch via a real Browserbase browser session.
 // Replaces lib/research/fetch/reddit.ts (retired 2026-07-16): Reddit deprecated unauthenticated
 // `.json` access entirely on 2026-05-28 — every fetch returned a flat 403, confirmed against a
-// real, current permalink, not just a guessed one (see PLAN.md §2's log and independent live web
+// real, current permalink, not just a guessed one (see docs/plan.md §2's log and independent live web
 // research). This is Reddit's own IP/TLS-fingerprint-level bot-detection policy, not a bug a
 // better fetch client or User-Agent header fixes — a real browser session is the actual
 // workaround, per this vault's Browserbase onboarding notes (CLAUDE.md's "Browserbase — Cloud

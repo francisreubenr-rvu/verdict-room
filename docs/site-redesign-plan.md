@@ -1,24 +1,24 @@
-# SITE-REDESIGN-PLAN.md — Warm Clay redesign + billing
+# site-redesign-plan.md — Warm Clay redesign + billing
 
 Plan of record for implementing the Claude Design project "Purchase Pilot Website Design"
-(`PurchasePilot Site.dc.html`, 8 screens) into this codebase. Supplements `PLAN.md` (product/pipeline
-plan of record) and `DESIGN.md` (design tokens) rather than replacing them — `PLAN.md`'s pipeline
+(`PurchasePilot Site.dc.html`, 8 screens) into this codebase. Supplements `plan.md` (product/pipeline
+plan of record) and `DESIGN.md` (design tokens) rather than replacing them — `plan.md`'s pipeline
 architecture (M1-M6) is untouched; this adds a visual redesign + a new billing milestone.
 
 ## Decisions locked in with the user before starting
 
 - **Login**: Google Sign-In only, restyled. The design's magic-link email input is dropped — no
-  email-auth backend exists and PLAN.md §4a deliberately scoped v1 to Google-only.
+  email-auth backend exists and plan.md §4a deliberately scoped v1 to Google-only.
 - **Pricing/billing**: Real Stripe subscription (not a static mockup). Free vs Pro is a real gated
   tier.
 - **Usage counter**: Real, backed by an actual DB count — not the fabricated "2 of 3" from the
   design copy.
 - **Pro perks — billing + quota only.** Of the 5 Pro perks in the design copy, only "unlimited
   reports" gets built for real (quota lifted). The other 4 stay as marketing copy, NOT implemented:
-  - 200-source "deep dive" mode (would blow past PLAN.md's ~$0.50/session cost ceiling)
+  - 200-source "deep dive" mode (would blow past plan.md's ~$0.50/session cost ceiling)
   - Markdown/PDF export
   - Price-drop watch (needs a monitoring subsystem that doesn't exist)
-  - "Front of the queue" priority (meaningless — PLAN.md deliberately has no job queue)
+  - "Front of the queue" priority (meaningless — plan.md deliberately has no job queue)
 
 ## Screen -> route map
 
@@ -93,12 +93,12 @@ buttons). Source of truth: `app/globals.css` + `DESIGN.md`, per existing project
 - `app/api/research/route.ts` GET — response gains a real `usage: { plan, used, limit }` object for
   `/app` to render instead of the design's fabricated "2 of 3" copy.
 - `package.json` — add `stripe` (official SDK), single new dependency.
-- `.env.local.example` + `DEPLOY.md` — new "j. Stripe" section (manual dashboard steps: create
+- `.env.local.example` + `deploy.md` — new "j. Stripe" section (manual dashboard steps: create
   account, create the $12/mo recurring Price, webhook endpoint + signing secret), matching this
   project's existing pattern for Supabase/Google/Anthropic/Google-Search setup.
 
 None of Stage C can be exercised end-to-end without live Stripe + Supabase credentials (same
-constraint as the rest of this project per `DEPLOY.md` — no `.env.local` exists). Code is built and
+constraint as the rest of this project per `deploy.md` — no `.env.local` exists). Code is built and
 `bun run build`/`lint`-verified; live checkout/webhook flow is a manual verification step once the
 user provisions Stripe, same as every other external service in this project.
 
@@ -108,7 +108,7 @@ user provisions Stripe, same as every other external service in this project.
 - [x] Stage B: routes (landing, how-it-works, pricing, about, components, app, login, research/[id] restyle)
 - [x] Stage C: billing + quota
 - [x] Build/lint verification + live visual check (desktop + mobile) of new pages
-- [x] DEPLOY.md / .env.local.example updated for Stripe (§h, renumbered i/j for Vercel/Deploy)
+- [x] deploy.md / .env.local.example updated for Stripe (§h, renumbered i/j for Vercel/Deploy)
 - [x] Rebrand: PurchasePilot -> The Verdict Room (name chosen via wiki/branding/ methodology,
   directory renamed `raw/PurchasePilot` -> `raw/VerdictRoom`, every product-facing string updated)
 

@@ -5,7 +5,7 @@ import Stripe from "stripe";
 // set yet, e.g. no .env.local. Matches lib/supabase/client.ts's factory pattern.
 let client: Stripe | undefined;
 
-// Billing is skipped for now (DEPLOY.md §h — Stripe doesn't support India-based merchants);
+// Billing is skipped for now (docs/deploy.md §h — Stripe doesn't support India-based merchants);
 // no STRIPE_* env vars exist locally or in Vercel. The Pro card is a disabled "Coming soon"
 // state in the UI, but the checkout/portal routes are still live endpoints — without this check
 // they throw `new Stripe(undefined!)` and return an opaque 500 instead of a clear "not available"

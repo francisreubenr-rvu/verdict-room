@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 
-// SITE-REDESIGN-PLAN.md §Stage C: billing + quota only. Free plan is capped at
+// docs/site-redesign-plan.md §Stage C: billing + quota only. Free plan is capped at
 // this many ResearchSessions per calendar month; Pro is unlimited.
 // Raised 2026-07-15 from 3 to 10 (user request).
 export const FREE_MONTHLY_REPORT_LIMIT = 10;
@@ -19,7 +19,7 @@ export function sourceCapForPlan(plan: Plan): number {
 
 // No Subscription row means free. A row's status "active" is a real Stripe subscription;
 // "comped" is a manually-granted pro account (Stripe billing is skipped for this deployment,
-// see DEPLOY.md §h) — both count as pro. Anything else (canceled/past_due/etc.) falls back to
+// see docs/deploy.md §h) — both count as pro. Anything else (canceled/past_due/etc.) falls back to
 // free rather than locking the account out entirely.
 export async function getPlanForUser(userId: string): Promise<Plan> {
   const subscription = await prisma.subscription.findUnique({

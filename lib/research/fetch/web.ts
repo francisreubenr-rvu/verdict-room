@@ -1,4 +1,4 @@
-// The Verdict Room — generic web content fetch via Jina Reader (PLAN.md §2).
+// The Verdict Room — generic web content fetch via Jina Reader (docs/plan.md §2).
 // Works unauthenticated (IP-rate-limited), but sends JINA_API_KEY when set — that's the same key
 // lib/research/search.ts uses for s.jina.ai, since Reader and Search draw from one shared Jina
 // token pool. Authenticating raises Reader's own rate ceiling too, not just Search's.

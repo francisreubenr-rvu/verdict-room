@@ -1,4 +1,4 @@
-// The Verdict Room — Jina Search dispatch (PLAN.md §2, §3 step 1).
+// The Verdict Room — Jina Search dispatch (docs/plan.md §2, §3 step 1).
 // Pure fetch wrapper: no Prisma/DB calls here.
 //
 // Replaced Google Custom Search 2026-07-15: Google's 100 queries/day free tier is shared across
@@ -6,7 +6,7 @@
 // the Google Cloud project that got missed at launch, silently failing every research session
 // until diagnosed. Jina was already an existing vendor relationship (lib/research/fetch/web.ts
 // uses Jina Reader for content fetching) — this reuses the same JINA_API_KEY rather than adding a
-// new one, per PLAN.md §2's own note that s.jina.ai was the intended fallback.
+// new one, per docs/plan.md §2's own note that s.jina.ai was the intended fallback.
 
 export type SearchResult = {
   url: string;
@@ -112,7 +112,7 @@ export async function webSearch(query: string): Promise<SearchResult[]> {
 // permalink .json pattern lib/research/fetch/reddit.ts already uses returned live 403s in
 // testing (confirmed against a real, current permalink, not a guessed one) — Reddit's
 // unauthenticated JSON access appears to be broadly blocked now, not just rate-limited. Revisit
-// if that changes; a v2 option is Reddit's real OAuth API (PLAN.md §2 originally specified this,
+// if that changes; a v2 option is Reddit's real OAuth API (docs/plan.md §2 originally specified this,
 // dropped for signup friction).
 const YOUTUBE_FETCH_TIMEOUT_MS = 15_000;
 

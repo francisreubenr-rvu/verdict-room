@@ -3,7 +3,7 @@
 Design language: **Warm Clay** — claymorphic pillows on a warm paper surface, serif + mono type
 pairing kept from the original system. Supersedes the earlier flat neobrutalist system (2px ink
 borders, hard offset shadows) per the "Purchase Pilot Website Design" Claude Design project
-(`SITE-REDESIGN-PLAN.md` tracks the implementation). Tokens below are wired as real Tailwind CSS
+(`docs/site-redesign-plan.md` tracks the implementation). Tokens below are wired as real Tailwind CSS
 variables in `app/globals.css` (`:root` / `.dark`), not aspirational — read that file for the
 source of truth if these drift.
 

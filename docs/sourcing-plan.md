@@ -49,7 +49,7 @@ rationale lives in the plan this checkpoint was created from — this file exist
 
 - 2026-07-16: Plan approved, schema migration starting next.
 - 2026-07-16/17: All five workstreams implemented. Schema pushed to the live Supabase DB
-  (with explicit user go-ahead, per DEPLOY.md's no-agent-runs-db-push convention).
+  (with explicit user go-ahead, per deploy.md's no-agent-runs-db-push convention).
   Three parallel review agents adversarially audited the diff:
   - YouTube pipeline (lib/llm.ts, extract.ts, fetch/youtube.ts): no bugs found.
   - Reddit Browserbase + transparency UI: no bugs found; one cosmetic tab-filter

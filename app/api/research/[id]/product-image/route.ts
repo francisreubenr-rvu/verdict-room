@@ -102,7 +102,7 @@ export async function POST(
 
   // Ownership check goes through the session, same pattern as GET /api/research/[id] — an
   // option's cuid entropy is not access control, and Prisma connects via a role that bypasses
-  // RLS (see DEPLOY.md §g), so this route is where the check has to live.
+  // RLS (see docs/deploy.md §g), so this route is where the check has to live.
   const option = await prisma.option.findFirst({
     where: { id: optionId, sessionId, session: { userId: user.id } },
   });
