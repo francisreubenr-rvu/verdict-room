@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { synthesize, type ParsedQuery, type SynthesisFinding } from "@/lib/llm";
 import { assertInternalCaller } from "@/lib/internal-pipeline";
 
-// PLAN.md §3 step 3: final ranking + verdict. Triggered by process-source once all sources for
+// docs/plan.md §3 step 3: final ranking + verdict. Triggered by process-source once all sources for
 // a session have completed.
 export async function POST(
   request: Request,

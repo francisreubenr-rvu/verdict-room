@@ -1,5 +1,5 @@
 // PurchasePilot — Prisma schema (Postgres/Supabase)
-// Schema mirrors PLAN.md §4 exactly. Do not diverge without updating the plan first.
+// Schema mirrors docs/plan.md §4 exactly. Do not diverge without updating the plan first.
 
 generator client {
   provider = "prisma-client-js"
@@ -50,14 +50,14 @@ enum AttemptStatus {
 
 // One row per Supabase Auth user who has ever started a Stripe checkout. Absence of a row
 // means "free, never subscribed" — see lib/billing.ts for the default-free lookup helper.
-// SITE-REDESIGN-PLAN.md §Stage C: billing + quota only, no deep-dive/export/price-watch/queue.
+// docs/site-redesign-plan.md §Stage C: billing + quota only, no deep-dive/export/price-watch/queue.
 model Subscription {
   id                   String   @id @default(cuid())
   userId               String   @unique // Supabase Auth user id (auth.uid())
   plan                 Plan     @default(free)
   stripeCustomerId     String   @unique
   stripeSubscriptionId String?
-  status               String? // Stripe subscription status: active|past_due|canceled|... — or "comped" for a manual pro grant with no real Stripe subscription (see DEPLOY.md §h)
+  status               String? // Stripe subscription status: active|past_due|canceled|... — or "comped" for a manual pro grant with no real Stripe subscription (see docs/deploy.md §h)
   currentPeriodEnd     DateTime?
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt

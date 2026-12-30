@@ -1,5 +1,5 @@
 // The Verdict Room — Groq wrapper (search-query generation, extract+classify, synthesis).
-// Pure pipeline logic: no Prisma/DB calls in this file. Per PLAN.md §3, all three calls use one
+// Pure pipeline logic: no Prisma/DB calls in this file. Per docs/plan.md §3, all three calls use one
 // model and structured output (forced function-calling) so downstream shapes are reliable.
 //
 // Changed 2026-07-15 twice: Claude Sonnet -> DeepSeek -> Groq (free-tier API keys), all same-day,
@@ -105,7 +105,7 @@ export type Finding = {
 };
 
 /**
- * Step 1 of PLAN.md §3: one LLM call that parses the natural-language query into
+ * Step 1 of docs/plan.md §3: one LLM call that parses the natural-language query into
  * {product, useCase, budget} and generates targeted search query strings covering the
  * product name, "best X review", "X reddit", "X problems/complaints", and "X sponsored review"
  * patterns. Free sessions keep the original 3-5 query bound; Pro sessions ask for up to 10 —
@@ -186,7 +186,7 @@ export async function generateSearchQueries(
 }
 
 // Groq's 429s carry a real `retry-after` header (2-38s observed in production, 2026-07-19 incident
-// — see SOURCING-PLAN.md) driven by the token-window reset, not a flat "try again shortly." A
+// — see docs/sourcing-plan.md) driven by the token-window reset, not a flat "try again shortly." A
 // fixed ~1.5s wait is useless against a 38s reset — the retry just fails again. Read the real
 // wait off the error and honor it (capped) instead of guessing.
 const FALLBACK_RETRY_DELAY_MS = 5000;
@@ -252,7 +252,7 @@ async function withRateLimitRetry<T>(
 }
 
 /**
- * Step 2 of PLAN.md §3: the merged extract+classify LLM call, run once per fetched source.
+ * Step 2 of docs/plan.md §3: the merged extract+classify LLM call, run once per fetched source.
  * Extracts option-level findings (claim/sentiment/quote) and classifies the source's
  * sponsorship posture (organic/sponsored/affiliate) with a confidence score.
  *
@@ -549,8 +549,8 @@ export type SynthesisFinding = {
 };
 
 /**
- * Step 3 of PLAN.md §3: the synthesis LLM call. Canonicalizes free-text `option` values across
- * all findings into ranked Option entries, and writes a plain-language verdict. Per PLAN.md's
+ * Step 3 of docs/plan.md §3: the synthesis LLM call. Canonicalizes free-text `option` values across
+ * all findings into ranked Option entries, and writes a plain-language verdict. Per docs/plan.md's
  * cost/policy table, sponsored/affiliate findings are NOT counted toward consensus ranking —
  * they are surfaced separately in the verdict as a "what sponsored sources said" note.
  */

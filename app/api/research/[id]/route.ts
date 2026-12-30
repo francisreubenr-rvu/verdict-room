@@ -25,7 +25,7 @@ export async function GET(
   // FAQ promises to protect — the id's cuid entropy is not access control. Hard-401 rather than
   // silently scoping to "any session" for an unauthenticated caller (S2 finding — the old
   // comment's premise, that RLS covers this, doesn't hold: Prisma connects as a role that
-  // bypasses RLS, see DEPLOY.md §g).
+  // bypasses RLS, see docs/deploy.md §g).
   if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -104,7 +104,7 @@ export async function GET(
     }
   }
 
-  // Hop-loss reconciler (2026-07-19 incident fix, FIX 1 — see SOURCING-PLAN.md). Runs on every
+  // Hop-loss reconciler (2026-07-19 incident fix, FIX 1 — see docs/sourcing-plan.md). Runs on every
   // poll of a non-terminal, non-stale-reaped session. A "dispatched" SourceAttempt whose
   // updatedAt hasn't moved in ATTEMPT_STALE_MS means its process-source invocation died in
   // flight or was rejected outright (e.g. the 508 LOOP_DETECTED recursion-depth rejection that

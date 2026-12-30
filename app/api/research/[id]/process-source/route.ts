@@ -11,9 +11,9 @@ import {
   internalUrl,
 } from "@/lib/internal-pipeline";
 
-// PLAN.md §3 step 2: fetch + extract + classify one source, then check whether this was the
+// docs/plan.md §3 step 2: fetch + extract + classify one source, then check whether this was the
 // last outstanding source for the session and — if so — kick off synthesize.
-const FRESHNESS_WINDOW_MS = 30 * 24 * 60 * 60 * 1000; // 30 days, per PLAN.md §3 step 2
+const FRESHNESS_WINDOW_MS = 30 * 24 * 60 * 60 * 1000; // 30 days, per docs/plan.md §3 step 2
 
 // Bounds Source.transcript row size — transcripts beyond this are truncated, not rejected, so an
 // unusually long video still lands a (large but bounded) transcript instead of failing the write.
@@ -22,7 +22,7 @@ const TRANSCRIPT_MAX_CHARS = 60_000;
 // Best-effort failure classification for the transparency panel. `processSource`'s fetch layer
 // deliberately returns null rather than a reason (see lib/research/fetch/*.ts) so this can't be
 // exact, but platform is a solid proxy for *why* right now: Reddit's unauthenticated JSON access
-// is permanently blocked by Reddit's own policy (not a bug in our client — see SOURCING-PLAN.md),
+// is permanently blocked by Reddit's own policy (not a bug in our client — see docs/sourcing-plan.md),
 // so a Reddit null is always "blocked" today; YouTube nulls are almost always missing captions.
 // A thrown error only ever comes from the extract/classify LLM call, never the fetch step (those
 // are documented "returns null, does not throw").
@@ -36,7 +36,7 @@ function classifyFailure(url: string, threw: boolean): string {
 
 // Fetch + extract + classify (or cache-hit link) exactly one URL into this session, and close
 // out its SourceAttempt row (succeeded/failed) accordingly. Factored out (2026-07-19 incident
-// fix, FIX 2 — see SOURCING-PLAN.md) so the bounded inline backfill below can process a
+// fix, FIX 2 — see docs/sourcing-plan.md) so the bounded inline backfill below can process a
 // replacement candidate in THIS SAME invocation instead of firing another POST at this route —
 // that recursive self-dispatch is what caused Vercel's 508 LOOP_DETECTED once a chain of
 // failures accumulated enough hops, leaving the rejected hop's SourceAttempt stuck at

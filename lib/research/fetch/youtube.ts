@@ -1,4 +1,4 @@
-// The Verdict Room — YouTube transcript fetch (PLAN.md §2).
+// The Verdict Room — YouTube transcript fetch (docs/plan.md §2).
 // Missing captions is an expected, non-error case — returns null, does not throw.
 //
 // Changed 2026-07-16: replaced the hand-rolled `ytInitialPlayerResponse` regex-scrape (which hit

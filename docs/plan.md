@@ -105,7 +105,7 @@ shared risk with any hosting choice, not something either fetch method eliminate
   limiting. Unverified whether Vercel's specific outbound IP ranges are also blocked (only tested
   from a dev shell), but the pipeline already degrades gracefully either way (a failed fetch just
   excludes that source, see `all_sources_failed`). Revisit with Reddit's real OAuth API if this
-  becomes a recurring gap — that was the original PLAN.md spec, dropped for signup friction, and
+  becomes a recurring gap — that was the original plan.md spec, dropped for signup friction, and
   is still the honest fix if unauthenticated access stays blocked.
 - **Search discovery** — two independent routes, merged (**changed 2026-07-15**, user request:
   "don't rely on a single source finder"): Jina Search (`s.jina.ai`, primary, replaced Google

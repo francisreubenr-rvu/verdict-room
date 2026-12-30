@@ -1,12 +1,12 @@
 // Shared shape for the research session API responses (GET /api/research/[id]
-// per PLAN.md §5, §4). Mirrors the Prisma models in prisma/schema.prisma —
+// per docs/plan.md §5, §4). Mirrors the Prisma models in prisma/schema.prisma —
 // the API-routes workstream must return exactly this shape.
 
 export type Platform = "youtube" | "reddit" | "web";
 export type Sponsorship = "organic" | "sponsored" | "affiliate";
 export type Sentiment = "pro" | "con" | "neutral";
 
-// Non-terminal pipeline stages, in the order they run (PLAN.md §3).
+// Non-terminal pipeline stages, in the order they run (docs/plan.md §3).
 export const PIPELINE_STEPS = [
   "queued",
   "searching",
@@ -118,7 +118,7 @@ export function isStale(status: string, updatedAt: Date): boolean {
 // A "dispatched" SourceAttempt untouched for this long means its process-source invocation
 // either died in flight or was rejected outright before it could persist any further progress —
 // e.g. Vercel's 508 LOOP_DETECTED recursion-depth rejection on a backfill chain (2026-07-19
-// incident, see SOURCING-PLAN.md). The clock starts at dispatch-queue time (row creation) but is
+// incident, see docs/sourcing-plan.md). The clock starts at dispatch-queue time (row creation) but is
 // reset by process-source's invocation-start touch, so for a hop that actually began running it
 // measures silence since the invocation proved it exists — a hop whose dispatch was rejected
 // (the 508 case) never gets that touch and correctly stays on the creation clock. The reconciler
@@ -144,7 +144,7 @@ export interface ResearchSessionResponse {
 }
 
 // GET /api/research — one entry per session for the landing page's "Recent research" list
-// (PLAN.md §6 M5). Deliberately thinner than ResearchSessionResponse — no sources/findings/
+// (docs/plan.md §6 M5). Deliberately thinner than ResearchSessionResponse — no sources/findings/
 // verdict, just enough to render a linked list row.
 export interface ResearchSessionSummary {
   id: string;

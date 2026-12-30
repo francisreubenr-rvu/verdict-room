@@ -1,4 +1,4 @@
-# DEPLOY.md — The Verdict Room M6 Manual Checklist
+# deploy.md — The Verdict Room M6 Manual Checklist
 
 This project has never been deployed. There is no live Supabase project, no `.env.local`, no
 Vercel project, and no real API credentials anywhere. Everything in this checklist is a manual
@@ -46,7 +46,7 @@ Enter all four values into `.env.local` (step f).
 5. In the Supabase dashboard: **Authentication → Providers → Google** → toggle it on, paste the
    Client ID and Client Secret, save.
 6. These two values are entered **only in the Supabase dashboard** — the app does not read
-   `GOOGLE_OAUTH_CLIENT_ID`/`SECRET` as env vars (per PLAN.md §4a). Do not add them to
+   `GOOGLE_OAUTH_CLIENT_ID`/`SECRET` as env vars (per plan.md §4a). Do not add them to
    `.env.local` or Vercel.
 
 ---
@@ -67,7 +67,7 @@ instead of adding a new one.
    they draw from one shared token pool, billed per-token rather than per-request (search
    requests are a minimum ~10,000 tokens each regardless of actual usage, per Jina's docs).
 3. No free-tier request count is published the way Google's 100/day was — watch actual usage at
-   the dashboard above once live, and revisit if it becomes a bottleneck (PLAN.md §2 already
+   the dashboard above once live, and revisit if it becomes a bottleneck (plan.md §2 already
    named a paid tier or a second search source as the next options if so).
 
 ---
@@ -86,7 +86,7 @@ fine at this project's request volume. Revisit if Reddit starts throttling/block
 ## e. Groq API key
 
 **Changed 2026-07-15 twice** — Claude/Anthropic -> DeepSeek -> Groq, same day, for free-tier API
-access. See PLAN.md §8.
+access. See plan.md §8.
 
 1. https://console.groq.com/ → sign up/log in → **API Keys** (left sidebar) → **Create API Key**.
 2. Copy it → `GROQ_API_KEY`.
@@ -94,7 +94,7 @@ access. See PLAN.md §8.
    `llama-3.3-70b-versatile`, chosen for native tool-use support). Free-tier limits as of
    2026-07-15: 30 requests/min, 1,000 requests/day, 8,000 tokens/min, 200,000 tokens/day. The
    research pipeline makes ~13 calls/session (search-query generation, up to 12 extract+classify,
-   1 synthesis per PLAN.md §3) — the 1K/day request cap is the one most likely to bite first at
+   1 synthesis per plan.md §3) — the 1K/day request cap is the one most likely to bite first at
    real usage; the 8K tokens/min cap is worth watching too since extract+classify sends full
    source content per call.
 
@@ -195,7 +195,7 @@ written (it's from the later Stripe billing pass), but it's private per-user bil
 like `ResearchSession`/`Option`, so it gets the same policy shape rather than being silently left
 without RLS.
 
-`Source`, `Finding`, and `SessionSource` intentionally stay **without** RLS (PLAN.md §4a: the cache
+`Source`, `Finding`, and `SessionSource` intentionally stay **without** RLS (plan.md §4a: the cache
 is shared content, writable only via the service-role key from server-side API routes).
 
 ---

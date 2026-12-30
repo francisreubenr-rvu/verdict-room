@@ -17,11 +17,11 @@ import {
   type Plan,
 } from "@/lib/billing";
 
-// GET /api/research — PLAN.md §6 M5: the current user's research sessions, most recent first,
-// for the landing page's "Recent research" list, plus real usage (SITE-REDESIGN-PLAN.md §Stage C)
+// GET /api/research — docs/plan.md §6 M5: the current user's research sessions, most recent first,
+// for the landing page's "Recent research" list, plus real usage (docs/site-redesign-plan.md §Stage C)
 // so /app can render "X of N free reports left" without fabricating a number. Scoped to userId
 // at the application layer — the real enforcement (Prisma connects via a role that bypasses RLS,
-// see DEPLOY.md §g) — hard 401 for unauthenticated callers since this is a listing of private
+// see docs/deploy.md §g) — hard 401 for unauthenticated callers since this is a listing of private
 // history, not a single session lookup.
 export async function GET() {
   const supabase = await createClient();
@@ -134,7 +134,7 @@ export async function GET() {
 //
 // youtubeSearch runs once per query (capped) instead of once per session — changed 2026-07-16:
 // firing it only once against a single hardcoded "<product> review" string was a second driver
-// of the source-count collapse (PLAN.md's own YouTube discovery route contributing almost
+// of the source-count collapse (docs/plan.md's own YouTube discovery route contributing almost
 // nothing to the total). Capped rather than run against all 3-10 generated queries to bound
 // the extra unauthenticated-fetch volume against YouTube's own rate/bot-detection tolerance.
 const YOUTUBE_QUERY_CAP = 3;
@@ -194,7 +194,7 @@ async function discoverSources(
 // since the whole point of the higher source cap is actually gathering that many sources.
 const DISPATCH_STAGGER_MS = 2500;
 
-// Platform-priority dispatch (originally 2026-07-19 incident fix, see SOURCING-PLAN.md; revised
+// Platform-priority dispatch (originally 2026-07-19 incident fix, see docs/sourcing-plan.md; revised
 // 2026-07-19 product-experience brief). YouTube transcript fetch used to be a doomed URL from
 // Vercel in production (InnerTube's LOGIN_REQUIRED IP block) so the original fix pushed web
 // strictly ahead of youtube to keep the dispatch cap from being dominated by failures. YouTube is
