@@ -4,6 +4,10 @@
 
 The Verdict Room is a research assistant for buying things. Ask it a question like "best noise-cancelling headphones under $300 for travel", and it reads the videos, threads and reviews for you, marks who was paid, and hands back a ranked verdict with its sources.
 
+<p align="center">
+  <img src="docs/images/pipeline.webp" alt="The five steps shown on the site: queued, searching, fetching, extracting and synthesizing." width="100%">
+</p>
+
 ## What a report gives you
 
 - **Ranked picks** for your budget and your use, with a final verdict.
